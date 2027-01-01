@@ -16,18 +16,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-@font-face{font-family:"Bodoni Moda";src:url(assets/bodoni-moda-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Bodoni Moda";src:url(assets/bodoni-moda-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
-@font-face{font-family:Familjen;src:url(assets/familjen-grotesk-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Familjen;src:url(assets/familjen-grotesk-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Archivo Wide";src:url(assets/archivo-wide-800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Archivo;src:url(assets/archivo-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(assets/archivo-600.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{--orange:#cf4518;--coffee:#1d100b;--alu:#d5d9d7;--brass:#e3ad49;--paper:#f4f5f3;--edge:clamp(1.25rem,5vw,5.5rem);--out:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 html,body{background:var(--coffee);color:var(--coffee);overflow-x:clip}
-body{font:400 1.125rem/1.5 Familjen,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,.names button,.big{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:600;letter-spacing:-.025em}
-h2{font-size:clamp(3rem,7.4vw,7rem);line-height:.95;text-wrap:balance}
-em{font-style:italic}
+body{font:400 1.0625rem/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,.names button,.big,.total output{font-family:"Archivo Wide",Archivo,"Arial Black",sans-serif;font-weight:800;letter-spacing:-.045em}
+h2{font-size:clamp(2.2rem,6vw,5.75rem);line-height:1;text-wrap:balance}
 h3{font-size:1.375rem;font-weight:600;line-height:1.25}
 a{color:inherit}
 button,input{font:inherit;color:inherit}
@@ -49,14 +47,14 @@ img,canvas{display:block}
 .still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 
 .top{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:2rem;padding:1.25rem var(--edge);color:var(--paper)}
-.mark{font:italic 600 1.9rem/1 "Bodoni Moda",Didot,Georgia,serif;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.mark{font:800 1.5rem/1 "Archivo Wide",Archivo,sans-serif;letter-spacing:-.045em;text-decoration:none;margin-right:auto}
 .top nav{display:flex;gap:1.75rem}
 .top nav a,.top>a:last-child{padding:.5rem 0;text-decoration:none;border-bottom:2px solid transparent}
 .top nav a:hover{border-color:currentColor}
 .top>a:last-child{font-weight:600;border-color:currentColor}
 
 .hero{min-height:100svh;overflow:hidden;color:var(--paper);background:radial-gradient(60% 75% at 72% 42%,#f27a48 0%,#d44a1b 48%,#a5330d 100%)}
-.hero h1{font-size:clamp(4rem,10.4vw,11rem);line-height:.84;letter-spacing:-.045em}
+.hero h1{font-size:clamp(3.2rem,7.9vw,8.5rem);line-height:.92;letter-spacing:-.05em}
 .hero h1 span{display:block;white-space:nowrap}
 .hero .still{left:45%;width:50%;padding:5rem 0 2rem}
 .hero .go{background:var(--paper);color:var(--coffee)}.hero .go:hover{background:#ffd9c6}
@@ -69,23 +67,23 @@ img,canvas{display:block}
 .js .lines li{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .5s var(--out),visibility 0s .25s}
 .js .lines li.on{opacity:1;visibility:visible;transform:none;transition-delay:.15s,.15s,0s}
 .acts{position:relative;min-height:3.5rem;margin-top:1.75rem}
-.js .acts>div{position:absolute;inset:0 auto auto 0;display:flex;gap:1.25rem;align-items:center;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
-.js .acts>div.on{opacity:1;visibility:visible;transition-delay:0s}
+.js .acts>div{position:absolute;inset:0 auto auto 0;display:flex;gap:1.25rem;align-items:center;white-space:nowrap;opacity:0;visibility:hidden}
+.js .acts>div.on{opacity:1;visibility:visible;transition:opacity .3s}
 html:not(.js) .only,.flat .only{display:none!important}
 .nudge{width:1.5rem;height:2.4rem;flex:none}
 .nudge circle{animation:nudge 1.8s var(--out) infinite}
 @keyframes nudge{0%{transform:translateY(0);opacity:0}25%{opacity:1}80%,100%{transform:translateY(13px);opacity:0}}
 
 /* live pictures melt into the page, so no shadow is cut off */
-#bench canvas,#stand canvas,#bench .still,#stand .still{-webkit-mask:linear-gradient(transparent,#000 7% 93%,transparent),linear-gradient(90deg,transparent,#000 6% 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 7% 93%,transparent) intersect,linear-gradient(90deg,transparent,#000 6% 91%,transparent)}
+#bench canvas,#stand canvas{-webkit-mask:linear-gradient(transparent,#000 7% 93%,transparent),linear-gradient(90deg,transparent,#000 6% 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 7% 93%,transparent) intersect,linear-gradient(90deg,transparent,#000 6% 91%,transparent)}
 
 /* look inside */
 .inside{background:radial-gradient(70% 60% at 32% 45%,#f1f3f2,#c9cecc 75%,#b6bcba);display:grid;grid-template-columns:7fr 5fr;gap:0 clamp(1.5rem,4vw,4rem);align-items:center}
 .inside #bench{height:min(92svh,56rem);margin-left:calc(var(--edge)*-1)}
 .names{list-style:none;padding:0;margin:2.5rem 0 0}
-.names button{display:block;width:100%;padding:.15rem 0;border:0;background:none;text-align:left;font-size:clamp(2.2rem,3.6vw,3.4rem);line-height:1.1;cursor:pointer;opacity:.62;transition:opacity .25s,transform .5s var(--out)}
+.names button{display:block;width:100%;padding:.15rem 0;border:0;background:none;text-align:left;font-size:clamp(1.75rem,2.9vw,2.75rem);line-height:1.2;cursor:pointer;opacity:.62;transition:opacity .25s,transform .5s var(--out)}
 .names button:hover{opacity:.85}
-.names [aria-pressed=true]{opacity:1;transform:translateX(.35em);font-style:italic}
+.names [aria-pressed=true]{opacity:1;transform:translateX(.35em)}
 .notes{min-height:8.5rem;margin-top:1.75rem;max-width:26rem}
 .notes b{display:block;font-size:1.5rem;line-height:1.3}
 
@@ -99,7 +97,7 @@ html:not(.js) .only,.flat .only{display:none!important}
 
 /* capsules */
 .heap{background:var(--brass)}
-.heap h2 .big{display:block;font-size:clamp(6rem,21vw,20rem);line-height:.8;letter-spacing:-.05em;font-variant-numeric:lining-nums}
+.heap h2 .big{display:block;font-size:clamp(5.4rem,18vw,17rem);line-height:.98;letter-spacing:-.06em;font-variant-numeric:lining-nums}
 .heap canvas{width:100%;height:clamp(15rem,34vw,30rem);margin:clamp(2rem,4vw,3.5rem) 0}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem clamp(2rem,7vw,7rem)}
 .split label{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem}
@@ -135,16 +133,16 @@ legend,.named>span{font-weight:600;padding:0;margin-bottom:.75rem;display:block}
 .dots label:has(:checked){box-shadow:inset 0 2px 5px #ffffff66,inset 0 -5px 9px #0000004d,0 0 0 3px var(--bg),0 0 0 6px var(--coffee)}
 .picks label:has(:focus-visible){outline:3px solid var(--coffee);outline-offset:8px}
 .named{display:block;margin-top:2rem}
-.named input{width:min(100%,20rem);height:3.5rem;padding:0 .25rem;border:0;border-bottom:2px solid var(--coffee);border-radius:0;background:none;font:italic 600 1.9rem/1 "Bodoni Moda",Didot,Georgia,serif}
+.named input{width:min(100%,20rem);height:3.5rem;padding:0 .25rem;border:0;border-bottom:2px solid var(--coffee);border-radius:0;background:none;font:800 1.5rem/1 "Archivo Wide",Archivo,sans-serif;letter-spacing:-.03em}
 .named input::placeholder{color:#1d100b8c}
 .named input:focus{outline:0;border-bottom-width:4px}
 #cupsNote{margin-top:.9rem}
 .total{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:2.25rem}
-.total output{font-size:3.25rem;line-height:1;font-weight:600}
+.total output{font-size:3rem;line-height:1}
 #said{margin-top:1.25rem;min-height:4.5em;max-width:30rem;font-weight:600}
 
 footer{color:var(--paper);padding:4rem var(--edge) 2.5rem;display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:baseline}
-footer .mark{font-size:clamp(3rem,8vw,6rem)}
+footer .mark{font-size:clamp(2.75rem,7vw,5.5rem)}
 footer nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
 footer nav a{padding:.6rem 0;text-underline-offset:.25em}
 footer p{flex-basis:100%;color:#c9b6ab;font-size:1rem}
@@ -156,7 +154,7 @@ footer p{flex-basis:100%;color:#c9b6ab;font-size:1rem}
   .pickers{display:contents}.pickers .intro{order:1}
   .names{order:3;display:flex;gap:1.5rem;overflow-x:auto;scrollbar-width:none;margin:.5rem calc(var(--edge)*-1) 0;padding:0 var(--edge)}
   .names::-webkit-scrollbar{display:none}
-  .names button{width:auto;min-height:3rem;font-size:2.25rem;white-space:nowrap}.names [aria-pressed=true]{transform:none}
+  .names button{width:auto;min-height:3rem;font-size:1.6rem;white-space:nowrap}.names [aria-pressed=true]{transform:none}
   .notes{order:4;margin-top:1rem;min-height:8rem}
   .reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:2.5rem calc(var(--edge)*-1) 0;padding:0 var(--edge);scroll-padding:0 var(--edge)}
   .reel::-webkit-scrollbar{display:none}
@@ -165,7 +163,7 @@ footer p{flex-basis:100%;color:#c9b6ab;font-size:1rem}
 }
 @media (max-width:760px){
   .hero{background:radial-gradient(75% 36% at 50% 66%,#f27a48 0%,#cc4517 62%,#b43a11 100%)}
-  .hero h1{font-size:min(21vw,12.5svh)}
+  .hero h1{font-size:min(15.6vw,10svh)}
   .hero .still{left:0;width:100%;padding:18rem 1rem 6rem}
   .words{padding:5.25rem var(--edge) 0}
   .js .words{top:5rem;right:var(--edge);transform:none;height:calc(100svh - 5rem)}
@@ -183,7 +181,7 @@ footer p{flex-basis:100%;color:#c9b6ab;font-size:1rem}
 <section class="hero live" id="hero" aria-label="Vapora coffee pot">
   <img class="still" src="assets/hero.webp" alt="An eight-sided aluminium coffee pot with a black handle and a small brass valve" width="900" height="1100"><canvas aria-hidden="true"></canvas>
   <div class="words">
-    <h1><span>Six parts.</span> <span><em>No plug.</em></span></h1>
+    <h1><span>Six parts.</span> <span>No plug.</span></h1>
     <ul class="lines">
       <li class="on">The stovetop coffee pot you can take apart, clean and fix with your own hands.</li>
       <li>Boiler, basket, seal, filter, top, lid. That's the whole machine.</li>
@@ -202,7 +200,7 @@ footer p{flex-basis:100%;color:#c9b6ab;font-size:1rem}
 <section class="band inside" id="inside">
   <div class="live" id="bench"><img class="still" src="assets/bench.webp" alt="The six parts of the pot floating above each other" width="900" height="1100" loading="lazy"><canvas aria-hidden="true"></canvas></div>
   <div class="pickers">
-    <div class="intro"><h2>Look <em>inside.</em></h2></div>
+    <div class="intro"><h2>Look inside.</h2></div>
     <ul class="names"><li><button type="button" aria-pressed="false">Boiler</button></li><li><button type="button" aria-pressed="false">Basket</button></li><li><button type="button" aria-pressed="false">Seal</button></li><li><button type="button" aria-pressed="false">Filter</button></li><li><button type="button" aria-pressed="false">Top</button></li><li><button type="button" aria-pressed="false">Lid</button></li></ul>
     <div class="notes" aria-live="polite">
       <p>Tap a part to see it up close, or drag to turn the whole pot. We sell each one on its own, so one broken piece never means a new machine.</p>
@@ -217,7 +215,7 @@ footer p{flex-basis:100%;color:#c9b6ab;font-size:1rem}
 </section>
 
 <section class="band brew" id="brew">
-  <h2>Four moves, <em>five minutes.</em></h2>
+  <h2>Four moves, five minutes.</h2>
   <ol class="reel" tabindex="0" aria-label="How to brew, in four steps">
     <li><img src="assets/step-water.webp" alt="The boiler shown see-through, filled with water to just below the valve" width="1000" height="1250" loading="lazy"><h3>Add water</h3><p>Fill the boiler to just below the brass valve. Cold or warm both work.</p></li>
     <li><img src="assets/step-coffee.webp" alt="Looking down at the basket, full of ground coffee" width="1000" height="1250" loading="lazy"><h3>Add coffee</h3><p>Fill the basket level with a medium-fine grind. Don't press it down.</p></li>
@@ -239,7 +237,7 @@ footer p{flex-basis:100%;color:#c9b6ab;font-size:1rem}
 </section>
 
 <section class="band fix" id="fix">
-  <div><h2>Something <em>wrong?</em></h2><p class="lede">It's nearly always one of these, and you can fix all of them in the kitchen.</p><img src="assets/fix-seal.webp" alt="The rubber seal and the filter lifted off the basket" width="1200" height="900" loading="lazy"></div>
+  <div><h2>Something wrong?</h2><p class="lede">It's nearly always one of these, and you can fix all of them in the kitchen.</p><img src="assets/fix-seal.webp" alt="The rubber seal and the filter lifted off the basket" width="1200" height="900" loading="lazy"></div>
   <div>
     <details open><summary>The coffee tastes bitter</summary><p>Turn the heat down and take the pot off as soon as it gurgles. If it still tastes burnt, try a slightly coarser grind.</p></details>
     <details><summary>It leaks around the middle</summary><p>Wipe stray coffee off the rim and twist it tighter. If it still leaks, the seal is worn. Pull the old one out and press in a new one.</p></details>
@@ -252,7 +250,7 @@ footer p{flex-basis:100%;color:#c9b6ab;font-size:1rem}
 <section class="band yours" id="yours">
   <div class="live" id="stand"><img class="still" src="assets/stand.webp" alt="The finished pot" width="900" height="1100" loading="lazy"><canvas aria-hidden="true"></canvas></div>
   <form id="order" autocomplete="off">
-    <h2>Make it <em>yours.</em></h2>
+    <h2>Make it yours.</h2>
     <fieldset><legend>Colour</legend><div class="picks dots">
       <label style="--c:linear-gradient(135deg,#fff,#8f9596 55%,#dfe2e2)"><input class="radio" type="radio" name="colour" value="bare" data-name="bare metal" aria-label="Bare metal" checked></label>
       <label style="--c:#b5240f"><input class="radio" type="radio" name="colour" value="tomato" data-name="tomato red" aria-label="Tomato red"></label>
