@@ -473,7 +473,7 @@ const GEO={"ex":[0.8944271909999159,0.36379631314302335],"ey":[-0.89442719099991
       const out = smooth(range(apart, wait * .8, wait * .8 + .55)) * (1 - smooth(range(back, (.55 - wait) * .8, (.55 - wait) * .8 + .56)));
       let lift = dz * out;
       if (name === 'lid') lift = Math.max(lift, 40 * smooth(range(p, 1, 1.7)) * (1 - smooth(range(p, 8.2, 8.8))));
-      el[name].setAttribute('transform', `translate(0 ${(GEO.ez[1] * (lift + Math.sin(p * 1.6 + wait * 7) * 1.2 * out)).toFixed(2)})`);
+      el[name].setAttribute('transform', `translate(0 ${(GEO.ez[1] * (lift + (reduced.matches ? 0 : Math.sin(p * 1.6 + wait * 7) * 1.2 * out))).toFixed(2)})`);
     }
     const glass = smooth(range(p, 5, 5.5)) * (1 - smooth(range(p, 8, 8.6))), brew = smooth(range(p, 5.5, 8));
     for (const n of [el.base, el.front0, el.chamber]) { n.style.setProperty('--skin', (1 - glass * .92).toFixed(3)); n.style.setProperty('--mouth', (1 - glass).toFixed(3)); }
@@ -485,7 +485,8 @@ const GEO={"ex":[0.8944271909999159,0.36379631314302335],"ey":[-0.89442719099991
     drawSteam(reduced.matches ? 2 : time, smooth(range(p, 8.6, END)));
 
     let i = 0; while (i < CAM.length - 2 && p > CAM[i + 1][0]) i++;
-    const a = CAM[i], b = CAM[i + 1], t = smooth(range(p, a[0], b[0]));
+    // less motion: one steady view that fits everything, no zooming
+    const calm = reduced.matches, a = calm ? CAM[2] : CAM[i], b = calm ? CAM[2] : CAM[i + 1], t = calm ? 0 : smooth(range(p, a[0], b[0]));
     // phones: words on top, pot in the space between them and the buttons
     const phone = W <= 760, from = phone ? $('.lines').getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 14 : 0, to = H - 92;
     const box = phone ? { x: W * .5, y: (from + to) / 2, w: W * .94, h: to - from } : { x: W * .71, y: H * .535, w: W * .46, h: H * .83 };
@@ -513,7 +514,7 @@ const GEO={"ex":[0.8944271909999159,0.36379631314302335],"ey":[-0.89442719099991
 
   // ---- one scroll starts the film. The page waits while it plays; a second, separate scroll skips it.
   const atTop = () => scrollY < 8;
-  const waiting = () => !reduced.matches && atTop() && state !== 'done';
+  const waiting = () => atTop() && state !== 'done';
   let lastWheel = 0, touchY = null, fresh = false;
   const nudge = (isNew) => { if (state === 'idle') play(); else if (isNew && performance.now() - startedAt > 1200) finish(); };
   addEventListener('wheel', (e) => {
@@ -533,10 +534,9 @@ const GEO={"ex":[0.8944271909999159,0.36379631314302335],"ey":[-0.89442719099991
     e.preventDefault(); if (!e.repeat) nudge(true);
   });
   // dragging the scrollbar or following a link: play, but don't hold the page
-  addEventListener('scroll', () => { if (state === 'idle' && !atTop() && !reduced.matches) play(); }, { passive: true });
+  addEventListener('scroll', () => { if (state === 'idle' && !atTop()) play(); }, { passive: true });
   $('#play').addEventListener('click', play); $('#again').addEventListener('click', play); $('#skip').addEventListener('click', finish);
   if (matchMedia('(pointer: coarse)').matches) { $('#cueText').textContent = 'Swipe up once to see it work'; $('.nudge').style.display = 'none'; }
-  if (reduced.matches) $('#cueText').textContent = 'Play the animation';
   addEventListener('resize', size);
   if (!atTop() && scrollY > innerHeight * .5) { now = END; show('done'); }
   size(); document.fonts?.ready.then(size);
